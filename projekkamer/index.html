@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="af">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Die Projekkamer | AI Marketing System Architecture</title>
+  <meta name="description" content="AI-Powered Marketing System Architecture and Operations Dashboard for Die Projekkamer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="light-theme">
+  <!-- System Shell Header -->
+  <header class="app-header">
+    <div class="header-left">
+      <div class="brand-logo">
+        <img src="../assets/projekkamer/ChatGPT_Image_Jul_28__2026__04_33_06_PM-removebg-preview.png" alt="Die Projekkamer Logo" class="brand-img light-only" />
+        <img src="../assets/projekkamer/9130d9e5-5092-4574-81aa-c445efe06ba3.png" alt="Die Projekkamer Logo" class="brand-img dark-only" />
+      </div>
+      <div class="brand-text">
+        <h1 class="brand-title">Die Projekkamer</h1>
+        <p class="brand-tagline">Waar idees vorm kry.</p>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <!-- Language Switcher -->
+      <div class="toggle-container btn-group">
+        <button id="lang-af" class="btn btn-sm active" onclick="setLanguage('af')">Afrikaans</button>
+        <button id="lang-en" class="btn btn-sm" onclick="setLanguage('en')">English</button>
+      </div>
+
+      <!-- Theme Switcher -->
+      <button id="theme-toggle" class="btn btn-icon" onclick="toggleTheme()" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+      </button>
+
+      <!-- Connection status indicator -->
+      <span class="status-badge connected">
+        <span class="status-dot"></span>
+        <span class="lang-node" data-af="Stelsel Aanlyn" data-en="System Online">Stelsel Aanlyn</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- Sidebar Navigation -->
+  <div class="app-container">
+    <aside class="app-sidebar">
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="nav-item active" onclick="switchTab('dashboard')">
+          <i class="fas fa-chart-line"></i>
+          <span class="lang-node" data-af="Beheerpaneel" data-en="Dashboard">Beheerpaneel</span>
+        </a>
+        <a href="#agents" class="nav-item" onclick="switchTab('agents')">
+          <i class="fas fa-robot"></i>
+          <span class="lang-node" data-af="AI-Agente" data-en="AI Agents">AI-Agente</span>
+        </a>
+        <a href="#workflow" class="nav-item" onclick="switchTab('workflow')">
+          <i class="fas fa-project-diagram"></i>
+          <span class="lang-node" data-af="Bemarkingsvloei" data-en="Marketing Workflows">Bemarkingsvloei</span>
+        </a>
+        <a href="#automation" class="nav-item" onclick="switchTab('automation')">
+          <i class="fas fa-cogs"></i>
+          <span class="lang-node" data-af="Outomatisering" data-en="Automation">Outomatisering</span>
+        </a>
+        <a href="#prompts" class="nav-item" onclick="switchTab('prompts')">
+          <i class="fas fa-terminal"></i>
+          <span class="lang-node" data-af="Prompt-Biblioteek" data-en="Prompt Library">Prompt-Biblioteek</span>
+        </a>
+        <a href="#database" class="nav-item" onclick="switchTab('database')">
+          <i class="fas fa-database"></i>
+          <span class="lang-node" data-af="Databasis Skema" data-en="Database Schema">Databasis Skema</span>
+        </a>
+        <a href="#roadmap" class="nav-item" onclick="switchTab('roadmap')">
+          <i class="fas fa-map-signs"></i>
+          <span class="lang-node" data-af="Padkaart" data-en="Roadmap">Padkaart</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p class="lang-node" data-af="Bebou deur Obsidian" data-en="Built by Obsidian">Bebou deur Obsidian</p>
+        <span class="version-tag">v1.1.0 (AI-Ready)</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="app-content">
+
+      <!-- SECTION: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-pane active">
+        <div class="section-header">
+          <h2 class="lang-node" data-af="Bemarking Beheerpaneel" data-en="Marketing Dashboard">Bemarking Beheerpaneel</h2>
+          <p class="section-desc lang-node" data-af="Intydse oorsig van jou outomatiese AI bemarkingsmasjien." data-en="Real-time overview of your automated AI marketing engine.">Intydse oorsig van jou outomatiese AI bemarkingsmasjien.</p>
+        </div>
+
+        <!-- Dashboard KPIs -->
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-title lang-node" data-af="Verkope (Maandeliks)" data-en="Monthly Sales">Verkope (Maandeliks)</span>
+              <i class="fas fa-shopping-cart text-accent"></i>
+            </div>
+            <div class="metric-value">R42,850</div>
+            <div class="metric-change positive"><i class="fas fa-arrow-up"></i> +14.2%</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-title lang-node" data-af="Bemarkingskoste gespaar" data-en="Marketing Spend Saved">Bemarkingskoste gespaar</span>
+              <i class="fas fa-hand-holding-usd text-accent"></i>
+            </div>
+            <div class="metric-value">R28,000</div>
+            <div class="metric-change positive"><i class="fas fa-arrow-up"></i> 100% (AI-Run)</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-title lang-node" data-af="Deurklik-Koers (CTR)" data-en="Click-Through Rate">Deurklik-Koers (CTR)</span>
+              <i class="fas fa-mouse-pointer text-accent"></i>
+            </div>
+            <div class="metric-value">4.82%</div>
+            <div class="metric-change positive"><i class="fas fa-arrow-up"></i> +0.65%</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-header">
+              <span class="metric-title lang-node" data-af="Eksamen Countdown" data-en="Exam Countdown">Eksamen Countdown</span>
+              <i class="fas fa-hourglass-half text-accent"></i>
+            </div>
+            <div class="metric-value countdown-timer" id="countdown">32d : 14h : 25m</div>
+            <div class="metric-change neutral lang-node" data-af="Nasionale Senior Sertifikaat" data-en="National Senior Certificate">Nasionale Senior Sertifikaat</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Approval Queue Column -->
+          <div class="card col-span-2">
+            <div class="card-header">
+              <h3 class="card-title lang-node" data-af="Inhoud Goedkeuringswaglys" data-en="Content Approval Queue">Inhoud Goedkeuringswaglys</h3>
+              <span class="badge badge-accent lang-node" data-af="Vereis Aksie" data-en="Action Required">Vereis Aksie</span>
+            </div>
+
+            <div class="approval-queue">
+              <!-- Item 1 -->
+              <div class="approval-item" id="appr-item-1">
+                <div class="approval-meta">
+                  <span class="platform-badge facebook">Facebook</span>
+                  <span class="language-indicator">AF / EN</span>
+                </div>
+                <div class="approval-body">
+                  <h4 class="approval-title lang-node" data-af="Eksamenvoorbereiding Wenke vir Graad 11 Wiskunde" data-en="Exam Prep Tips for Grade 11 Mathematics">Eksamenvoorbereiding Wenke vir Graad 11 Wiskunde</h4>
+                  <p class="approval-text lang-node"
+                     data-af="📚 Graad 11-leerders, moenie stres nie! Hier is 5 vinnige stappe om jou wiskunde-eksamen met selfvertroue aan te pak. Ons het splinternuwe studiekaarte en vraestelle beskikbaar by Die Projekkamer. Tik op die skakel in ons bio om nou af te laai! #Wiskunde #Graad11 #DieProjekkamer"
+                     data-en="📚 Grade 11 learners, don't stress! Here are 5 quick steps to tackle your math exam with confidence. We have brand new study cards and past papers available at Die Projekkamer. Tap the link in our bio to download now! #Math #Grade11 #DieProjekkamer">
+                    📚 Graad 11-leerders, moenie stres nie! Hier is 5 vinnige stappe om jou wiskunde-eksamen met selfvertroue aan te pak. Ons het splinternuwe studiekaarte en vraestelle beskikbaar by Die Projekkamer. Tik op die skakel in ons bio om nou af te laai! #Wiskunde #Graad11 #DieProjekkamer
+                  </p>
+                  <div class="media-preview-container">
+                    <img src="../assets/projekkamer/ChatGPT_Image_Jul_28__2026__04_33_06_PM-removebg-preview.png" alt="Graphic Preview" class="img-preview" />
+                    <div class="prompt-hint">
+                      <strong class="lang-node" data-af="AI Beelduitleg Prompt:" data-en="AI Image Layout Prompt:">AI Beelduitleg Prompt:</strong>
+                      <code>/imagine prompt: A clean, high-contrast educational Instagram card with Die Projekkamer logo in black-and-white, containing mathematical geometric formulas layout, minimalist educational vector icon --ar 1:1</code>
+                    </div>
+                  </div>
+                </div>
+                <div class="approval-actions">
+                  <button class="btn btn-secondary lang-node" data-af="Wysig" data-en="Edit" onclick="editItem(1)">Wysig</button>
+                  <button class="btn btn-danger lang-node" data-af="Verwerp" data-en="Reject" onclick="rejectItem(1)">Verwerp</button>
+                  <button class="btn btn-primary lang-node" data-af="Keur Goed & Skeduleer" data-en="Approve & Schedule" onclick="approveItem(1)">Keur Goed & Skeduleer</button>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="approval-item" id="appr-item-2">
+                <div class="approval-meta">
+                  <span class="platform-badge blog">Blog Post</span>
+                  <span class="language-indicator">AF</span>
+                </div>
+                <div class="approval-body">
+                  <h4 class="approval-title lang-node" data-af="Hoe om 'n Positiewe Studieruimte by die Huis te Skep" data-en="How to Create a Positive Study Space at Home">Hoe om 'n Positiewe Studieruimte by die Huis te Skep</h4>
+                  <p class="approval-text lang-node"
+                     data-af="'N Rustige en georganiseerde studieruimte kan 'n wêreld se verskil in jou kind se punte maak. Hier is hoe ouers 'n minimalistiese, afleidingsvrye spasie kan inrig deur eenvoudige stappe te volg..."
+                     data-en="A calm and organized study space can make a world of difference in your child's grades. Here is how parents can set up a minimalist, distraction-free space following simple steps...">
+                    'N Rustige en georganiseerde studieruimte kan 'n wêreld se verskil in jou kind se punte maak. Hier is hoe ouers 'n minimalistiese, afleidingsvrye spasie kan inrig deur eenvoudige stappe te volg...
+                  </p>
+                </div>
+                <div class="approval-actions">
+                  <button class="btn btn-secondary lang-node" data-af="Wysig" data-en="Edit" onclick="editItem(2)">Wysig</button>
+                  <button class="btn btn-danger lang-node" data-af="Verwerp" data-en="Reject" onclick="rejectItem(2)">Verwerp</button>
+                  <button class="btn btn-primary lang-node" data-af="Keur Goed & Skeduleer" data-en="Approve & Schedule" onclick="approveItem(2)">Keur Goed & Skeduleer</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Schedule & Activity Tracker -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title lang-node" data-af="Vandag se Skedule" data-en="Today's Schedule">Vandag se Skedule</h3>
+              <i class="far fa-calendar-alt text-muted"></i>
+            </div>
+            <ul class="schedule-list">
+              <li>
+                <div class="time">08:00</div>
+                <div class="activity">
+                  <span class="activity-title lang-node" data-af="Graad 7 Wetenskap Blog Pos" data-en="Grade 7 Science Blog Post">Graad 7 Wetenskap Blog Pos</span>
+                  <span class="activity-desc lang-node" data-af="Outomaties gepubliseer op WordPress" data-en="Auto-published on WordPress">Outomaties gepubliseer op WordPress</span>
+                </div>
+              </li>
+              <li>
+                <div class="time">12:30</div>
+                <div class="activity">
+                  <span class="activity-title lang-node" data-af="Instagram Reel: Studiebeplanner" data-en="Instagram Reel: Study Planner">Instagram Reel: Studiebeplanner</span>
+                  <span class="activity-desc lang-node" data-af="Wag vir handmatige plaas deur selfoon" data-en="Waiting for manual push via mobile">Wag vir handmatige plaas deur selfoon</span>
+                </div>
+              </li>
+              <li>
+                <div class="time">15:00</div>
+                <div class="activity">
+                  <span class="activity-title lang-node" data-af="WhatsApp Nuusbrief" data-en="WhatsApp Newsletter">WhatsApp Nuusbrief</span>
+                  <span class="activity-desc lang-node" data-af="Graad 4-12 Kwartaal 3 Hersiening Notas" data-en="Grade 4-12 Term 3 Revision Notes">Graad 4-12 Kwartaal 3 Hersiening Notas</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Business Context Block -->
+        <div class="info-banner card">
+          <div class="banner-icon"><i class="fas fa-lightbulb text-accent"></i></div>
+          <div class="banner-content">
+            <h4 class="lang-node" data-af="Besigheidskonteks: Die Projekkamer-ondersteuningstelsel" data-en="Business Context: Die Projekkamer Support System">Besigheidskonteks: Die Projekkamer-ondersteuningstelsel</h4>
+            <p class="lang-node"
+               data-af="Hierdie AI-stelsel outomatiseer die volledige bemarkings-lewensiklus van Die Projekkamer. Van tendensidentifikasie in Suid-Afrikaanse skoolkalenders tot die generering van belynde Afrikaanse en Engelse promosies. Die eienaar keur slegs die finale uitset goed vir publisering."
+               data-en="This AI system automates the complete marketing lifecycle of Die Projekkamer. From trend identification in South African school calendars to generating aligned Afrikaans and English promotions. The owner only approves the final output before publishing.">
+              Hierdie AI-stelsel outomatiseer die volledige bemarkings-lewensiklus van Die Projekkamer. Van tendensidentifikasie in Suid-Afrikaanse skoolkalenders tot die generering van belynde Afrikaanse en Engelse promosies. Die eienaar keur slegs die finale uitset goed vir publisering.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: AI AGENTS -->
+      <section id="tab-agents" class="tab-pane">
+        <div class="section-header">
+          <h2 class="lang-node" data-af="AI Bemarkingspan" data-en="AI Marketing Team">AI Bemarkingspan</h2>
+          <p class="section-desc lang-node" data-af="Kies 'n agent om hul rol, argitektuur en lewendige uitsetsimulasies te bekyk." data-en="Select an agent to view their role, architecture, and live output simulations.">Kies 'n agent om hul rol, argitektuur en lewendige uitsetsimulasies te bekyk.</p>
+        </div>
+
+        <div class="agent-panel-grid">
+          <div class="agent-list-card card">
+            <div class="agent-selector" id="agent-selector-list">
+              <!-- Handled dynamically by javascript or standard list -->
+            </div>
+          </div>
+
+          <div class="agent-detail-card card" id="agent-detail-view">
+            <!-- Dynamically populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: WORKFLOW -->
+      <section id="tab-workflow" class="tab-pane">
+        <div class="section-header">
+          <h2 class="lang-node" data-af="Stelsel Bemarkingsvloei" data-en="System Marketing Workflow">Stelsel Bemarkingsvloei</h2>
+          <p class="section-desc lang-node" data-af="'N Outonome kettingreaksie waar AI-agente saamwerk om inhoud te lewer met 'n finale mens-in-die-lus goedkeuring." data-en="An autonomous chain reaction where AI agents collaborate to deliver content with a final human-in-the-loop approval.">'N Outonome kettingreaksie waar AI-agente saamwerk om inhoud te lewer met 'n finale mens-in-die-lus goedkeuring.</p>
+        </div>
+
+        <div class="card">
+          <div class="workflow-visualizer">
+            <!-- Dynamic visual timeline style representation of the workflow -->
+            <div class="workflow-step" data-step="1">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <h4 class="lang-node" data-af="Tendens Navorsing" data-en="Trend Research">Tendens Navorsing</h4>
+                <p class="lang-node" data-af="Identifiseer eksamen-datums, skoolvakansies en Suid-Afrikaanse kurrikulum veranderinge." data-en="Identifies exam dates, school holidays, and South African curriculum updates.">Identifiseer eksamen-datums, skoolvakansies en Suid-Afrikaanse kurrikulum veranderinge.</p>
+                <div class="step-actor"><i class="fas fa-search"></i> Trend & Competitor Research Agent</div>
+              </div>
+            </div>
+
+            <div class="workflow-arrow"><i class="fas fa-chevron-down"></i></div>
+
+            <div class="workflow-step" data-step="2">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <h4 class="lang-node" data-af="Strategiese Beplanning" data-en="Strategic Planning">Strategiese Beplanning</h4>
+                <p class="lang-node" data-af="Formuleer veldtogdoelwitte, ken take toe en bepaal die maandelikse bemarkingskalender." data-en="Formulates campaign goals, assigns tasks, and determines the monthly marketing calendar.">Formuleer veldtogdoelwitte, ken take toe en bepaal die maandelikse bemarkingskalender.</p>
+                <div class="step-actor"><i class="fas fa-user-tie"></i> CEO & Content Manager Agents</div>
+              </div>
+            </div>
+
+            <div class="workflow-arrow"><i class="fas fa-chevron-down"></i></div>
+
+            <div class="workflow-step" data-step="3">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <h4 class="lang-node" data-af="Kopieskryf & Kreatiewe Ontwerp" data-en="Copywriting & Creative Design">Kopieskryf & Kreatiewe Ontwerp</h4>
+                <p class="lang-node" data-af="Skryf belynde Afrikaanse/Engelse kopie en skep gedetailleerde visuele ontwerpprompts." data-en="Writes aligned Afrikaans/English copy and creates detailed visual design prompts.">Skryf belynde Afrikaanse/Engelse kopie en skep gedetailleerde visuele ontwerpprompts.</p>
+                <div class="step-actor"><i class="fas fa-pencil-alt"></i> Copywriter & Graphic Designer Agents</div>
+              </div>
+            </div>
+
+            <div class="workflow-arrow"><i class="fas fa-chevron-down"></i></div>
+
+            <div class="workflow-step" data-step="4">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <h4 class="lang-node" data-af="Handelsmerk-Beoordeling" data-en="Brand Quality Assurance">Handelsmerk-Beoordeling</h4>
+                <p class="lang-node" data-af="Kontroleer toon, skrif, logo plasings, kleurskemas en linguistiese akkuraatheid." data-en="Checks tone, font, logo placement, color palette, and linguistic accuracy.">Kontroleer toon, skrif, logo plasings, kleurskemas en linguistiese akkuraatheid.</p>
+                <div class="step-actor"><i class="fas fa-shield-alt"></i> Brand Guardian Agent</div>
+              </div>
+            </div>
+
+            <div class="workflow-arrow"><i class="fas fa-chevron-down"></i></div>
+
+            <div class="workflow-step highlight" data-step="5">
+              <div class="step-num"><i class="fas fa-user-check"></i></div>
+              <div class="step-content">
+                <h4 class="lang-node" data-af="Mens-Goedkeuring (Eienaar)" data-en="Human Approval (Owner)">Mens-Goedkeuring (Eienaar)</h4>
+                <p class="lang-node" data-af="Die enigste handmatige stap. Eienaar keur inhoud goed, wysig dit of stuur dit terug vir hersiening." data-en="The single manual step. Owner approves, edits, or rejects draft with one-click dashboard actions.">Die enigste handmatige stap. Eienaar keur inhoud goed, wysig dit of stuur dit terug vir hersiening.</p>
+                <div class="step-actor"><i class="fas fa-check-double"></i> Owner Approval Queue</div>
+              </div>
+            </div>
+
+            <div class="workflow-arrow"><i class="fas fa-chevron-down"></i></div>
+
+            <div class="workflow-step" data-step="6">
+              <div class="step-num">6</div>
+              <div class="step-content">
+                <h4 class="lang-node" data-af="Outomatiese Publikasie & Monitering" data-en="Automated Publishing & Monitoring">Outomatiese Publikasie & Monitering</h4>
+                <p class="lang-node" data-af="Publiseer via API op sosiale media en n8n integrasies. Monitor intydse analise." data-en="Publishes via API on social media & n8n integrations. Monitors real-time analytics.">Publiseer via API op sosiale media en n8n integrasies. Monitor intydse analise.</p>
+                <div class="step-actor"><i class="fas fa-share-alt"></i> Scheduler & Analytics Agents</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: AUTOMATION -->
+      <section id="tab-automation" class="tab-pane">
+        <div class="section-header">
+          <h2 class="lang-node" data-af="Outomatisering-Integrasies" data-en="Automation Integrations">Outomatisering-Integrasies</h2>
+          <p class="section-desc lang-node" data-af="Hoe ons verskeie platforms verbind om 'n fyn-ingestelde bemarkingsmasjien te skep." data-en="How we link multiple platforms to forge a finely-tuned marketing engine.">Hoe ons verskeie platforms verbind om 'n fyn-ingestelde bemarkingsmasjien te skep.</p>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <h3 class="card-title lang-node" data-af="Aanbevole Outomatiseringstapel" data-en="Recommended Automation Stack">Aanbevole Outomatiseringstapel</h3>
+            <div class="tech-stack-list">
+              <div class="tech-item">
+                <div class="tech-logo"><i class="fas fa-share-alt"></i></div>
+                <div class="tech-info">
+                  <strong>n8n / Make.com / Zapier</strong>
+                  <p class="lang-node" data-af="Die enjin wat data tussen Google Workspace en sosiale media API's oordra." data-en="The engines routing data between Google Workspace and social media APIs.">Die enjin wat data tussen Google Workspace en sosiale media API's oordra.</p>
+                </div>
+              </div>
+              <div class="tech-item">
+                <div class="tech-logo"><i class="fab fa-google"></i></div>
+                <div class="tech-info">
+                  <strong>Google Workspace (Drive / Sheets / Calendar)</strong>
+                  <p class="lang-node" data-af="Stoor gegenereerde grafika en huisves die goedgekeurde bemarkingskalender." data-en="Stores generated graphics and houses the approved marketing calendar.">Stoor gegenereerde grafika en huisves die goedgekeurde bemarkingskalender.</p>
+                </div>
+              </div>
+              <div class="tech-item">
+                <div class="tech-logo"><i class="fab fa-wordpress"></i></div>
+                <div class="tech-info">
+                  <strong>WordPress / WooCommerce</strong>
+                  <p class="lang-node" data-af="Huisves Die Projekkamer se digitale downloads en opvoedkundige blogs." data-en="Houses Die Projekkamer's digital downloads and educational blogs.">Huisves Die Projekkamer se digitale downloads en opvoedkundige blogs.</p>
+                </div>
+              </div>
+              <div class="tech-item">
+                <div class="tech-logo"><i class="fab fa-whatsapp"></i></div>
+                <div class="tech-info">
+                  <strong>WhatsApp Business API</strong>
+                  <p class="lang-node" data-af="Stuur studiewenke en eksamen count-downs direk na ouers en onderwysers." data-en="Sends study tips and exam countdowns directly to parents and teachers.">Stuur studiewenke en eksamen count-downs direk na ouers en onderwysers.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title lang-node" data-af="Outomatisering Vloeidiagram" data-en="Automation Workflow Diagram">Outomatisering Vloeidiagram</h3>
+            <div class="flow-diagram-container">
+              <div class="flow-box">
+                <i class="fas fa-robot text-accent"></i>
+                <span>OpenAI / Claude API</span>
+              </div>
+              <div class="flow-line-vertical"></div>
+              <div class="flow-box">
+                <i class="fas fa-database text-accent"></i>
+                <span>n8n / Airtable Database</span>
+              </div>
+              <div class="flow-line-vertical"></div>
+              <div class="flow-box highlighted-box">
+                <i class="fas fa-user-shield"></i>
+                <span class="lang-node" data-af="Eienaar Dashboard (Hierdie Portaal)" data-en="Owner Dashboard (This Portal)">Eienaar Dashboard (Hierdie Portaal)</span>
+              </div>
+              <div class="flow-line-vertical"></div>
+              <div class="flow-channels">
+                <div class="channel-box"><i class="fab fa-facebook"></i> Meta</div>
+                <div class="channel-box"><i class="fab fa-wordpress"></i> Blog</div>
+                <div class="channel-box"><i class="fab fa-whatsapp"></i> Chat</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: PROMPT LIBRARY -->
+      <section id="tab-prompts" class="tab-pane">
+        <div class="section-header">
+          <h2 class="lang-node" data-af="Gereed-vir-Gebruik Prompt Biblioteek" data-en="Production-Ready Prompt Library">Gereed-vir-Gebruik Prompt Biblioteek</h2>
+          <p class="section-desc lang-node" data-af="Kopieer professionele, handelsmerk-voldoenende prompts vir elke agent met een kliek." data-en="Copy professional, brand-compliant prompts for each agent with a single click.">Kopieer professionele, handelsmerk-voldoenende prompts vir elke agent met een kliek.</p>
+        </div>
+
+        <div class="prompt-grid">
+          <!-- Dynamic prompts list populated via JS -->
+        </div>
+      </section>
+
+      <!-- SECTION: DATABASE SCHEMA -->
+      <section id="tab-database" class="tab-pane">
+        <div class="section-header">
+          <h2 class="lang-node" data-af="Databasisargitektuur & Skemas" data-en="Database Architecture & Schemas">Databasisargitektuur & Skemas</h2>
+          <p class="section-desc lang-node" data-af="Die onderliggende datamodel om produkte, kliënte, skole, inhoud en analise te stoor." data-en="The underlying data model to store products, customers, schools, content, and analytics.">Die onderliggende datamodel om produkte, kliënte, skole, inhoud en analise te stoor.</p>
+        </div>
+
+        <div class="database-schema-layout">
+          <div class="schema-selector-pane card">
+            <h3 class="card-title lang-node" data-af="Kies 'n Tabel" data-en="Select a Table">Kies 'n Tabel</h3>
+            <div class="schema-tabs" id="schema-tabs-container">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <div class="schema-code-pane card">
+            <div class="code-header">
+              <span class="code-title" id="schema-current-title">Schema Name</span>
+              <button class="btn btn-sm btn-secondary" onclick="copySchema()"><i class="far fa-copy"></i> Copy</button>
+            </div>
+            <pre><code class="language-sql" id="schema-code-block">-- Select a table schema to view details</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION: ROADMAP -->
+      <section id="tab-roadmap" class="tab-pane">
+        <div class="section-header">
+          <h2 class="lang-node" data-af="Implementeringspadkaart" data-en="Implementation Roadmap">Implementeringspadkaart</h2>
+          <p class="section-desc lang-node" data-af="Die strategiese pad na 'n ten volle outomatiese bemarkingsstelsel vir Die Projekkamer." data-en="The strategic path to a fully automated marketing system for Die Projekkamer.">Die strategiese pad na 'n ten volle outomatiese bemarkingsstelsel vir Die Projekkamer.</p>
+        </div>
+
+        <div class="timeline">
+          <!-- Phase 1 -->
+          <div class="timeline-item">
+            <div class="timeline-badge"><i class="fas fa-search"></i></div>
+            <div class="timeline-panel card">
+              <span class="timeline-date lang-node" data-af="Fase 1: Ontleding & Toonstelling (Huidig)" data-en="Phase 1: Analysis & Blueprinting (Current)">Fase 1: Ontleding & Toonstelling (Huidig)</span>
+              <h4 class="timeline-title lang-node" data-af="Besigheidsontleding en Bemarkingsportaal" data-en="Business Analysis & Marketing Portal">Besigheidsontleding en Bemarkingsportaal</h4>
+              <p class="lang-node"
+                 data-af="• Ontleding van Die Projekkamer se Suid-Afrikaanse opvoedkundige teikenmark.<br>• Skep van handelsmerkidentiteit en visuele toonstellings.<br>• Ontwerp van die AI-agentstelsel en databasisskema-argitektuur.<br>• Ontwikkeling van hierdie interaktiewe simulasiebeheerpaneel."
+                 data-en="• Analysis of Die Projekkamer's South African educational target market.<br>• Designing brand identity and visual showcases.<br>• Mapping the AI agent system and database schema architecture.<br>• Creating this interactive mockup dashboard portal.">
+                • Ontleding van Die Projekkamer se Suid-Afrikaanse opvoedkundige teikenmark.<br>• Skep van handelsmerkidentiteit en visuele toonstellings.<br>• Ontwerp van die AI-agentstelsel en databasisskema-argitektuur.<br>• Ontwikkeling van hierdie interaktiewe simulasiebeheerpaneel.
+              </p>
+            </div>
+          </div>
+
+          <!-- Phase 2 -->
+          <div class="timeline-item">
+            <div class="timeline-badge"><i class="fas fa-project-diagram"></i></div>
+            <div class="timeline-panel card">
+              <span class="timeline-date lang-node" data-af="Fase 2: Outomatisering Integrasie" data-en="Phase 2: Automation Integration">Fase 2: Outomatisering Integrasie</span>
+              <h4 class="timeline-title lang-node" data-af="Infrastruktuuropstelling en Werkvloeë" data-en="Infrastructure Setup & Workflows">Infrastruktuuropstelling en Werkvloeë</h4>
+              <p class="lang-node"
+                 data-af="• Koppel n8n/Make.com met Google Drive en OpenAI/Claude API.<br>• Stel Google Sheets en Airtable op as die sentrale databasis vir kalenders.<br>• Skep die outomatiese nuusbriefvloeie via Mailchimp of Klaviyo."
+                 data-en="• Connect n8n/Make.com with Google Drive and OpenAI/Claude APIs.<br>• Set up Google Sheets and Airtable as the central calendar database.<br>• Build automated newsletter workflows via Mailchimp or Klaviyo.">
+                • Koppel n8n/Make.com met Google Drive en OpenAI/Claude API.<br>• Stel Google Sheets en Airtable op as die sentrale databasis vir kalenders.<br>• Skep die outomatiese nuusbriefvloeie via Mailchimp of Klaviyo.
+              </p>
+            </div>
+          </div>
+
+          <!-- Phase 3 -->
+          <div class="timeline-item">
+            <div class="timeline-badge"><i class="fas fa-robot"></i></div>
+            <div class="timeline-panel card">
+              <span class="timeline-date lang-node" data-af="Fase 3: Agent Inbedryfstelling" data-en="Phase 3: Agent Deployment">Fase 3: Agent Inbedryfstelling</span>
+              <h4 class="timeline-title lang-node" data-af="Aanpassing van die AI-Bemarkingspan" data-en="Fine-tuning the AI Marketing Team">Aanpassing van die AI-Bemarkingspan</h4>
+              <p class="lang-node"
+                 data-af="• Ontplooiing van gespesialiseerde GPT's of OpenAI Assistants vir elkeen van die 14 agente.<br>• Integreer die Brand Guardian vir outomatiese belyningsbeoordelings.<br>• Voer fyn-aanpassings uit op die Afrikaanse en Engelse taalmodelle."
+                 data-en="• Deploying specialized GPTs or OpenAI Assistants for each of the 14 agents.<br>• Integrating the Brand Guardian for automated alignment checks.<br>• Fine-tuning the Afrikaans and English linguistic behavior.">
+                • Ontplooiing van gespesialiseerde GPT's of OpenAI Assistants vir elkeen van die 14 agente.<br>• Integreer die Brand Guardian vir outomatiese belyningsbeoordelings.<br>• Voer fyn-aanpassings uit op die Afrikaanse en Engelse taalmodelle.
+              </p>
+            </div>
+          </div>
+
+          <!-- Phase 4 -->
+          <div class="timeline-item">
+            <div class="timeline-badge"><i class="fas fa-check-double"></i></div>
+            <div class="timeline-panel card">
+              <span class="timeline-date lang-node" data-af="Fase 4: Volle Outonomie & Skaal" data-en="Phase 4: Full Autonomy & Scale">Fase 4: Volle Outonomie & Skaal</span>
+              <h4 class="timeline-title lang-node" data-af="Koppeling van Sosiale Media API's" data-en="Linking Social Media APIs">Koppeling van Sosiale Media API's</h4>
+              <p class="lang-node"
+                 data-af="• Koppel Meta Graph API, TikTok API, en LinkedIn API om die goedgekeurde plasings direk te skeduleer.<br>• Implementeer outomatiese antwoordstelsels vir basiese kliëntevrae op Facebook en WhatsApp.<br>• Skaal die argitektuur om veelvuldige opvoedkundige sub-handelsmerke te ondersteun."
+                 data-en="• Connect Meta Graph API, TikTok API, and LinkedIn API to directly schedule approved posts.<br>• Implement auto-replies for basic queries on Facebook and WhatsApp.<br>• Scale the architecture to support multiple educational sub-brands.">
+                • Koppel Meta Graph API, TikTok API, en LinkedIn API om die goedgekeurde plasings direk te skeduleer.<br>• Implementeer outomatiese antwoordstelsels vir basiese kliëntevrae op Facebook en WhatsApp.<br>• Skaal die argitektuur om veelvuldige opvoedkundige sub-handelsmerke te ondersteun.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
